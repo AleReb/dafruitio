@@ -1,28 +1,9 @@
-# Monitor de Falanges - GitHub Pages
+# Monitor de Falanges - Adafruit IO
 
-🌐 **Demo en vivo**: [https://TU_USUARIO.github.io/monitor-falanges](https://TU_USUARIO.github.io/monitor-falanges)
-
-Dashboard web interactivo para visualizar en tiempo real el estado de pulsadores en falanges de dedos, utilizando datos de Adafruit IO. **Versión web lista para GitHub Pages** - no requiere instalación local.
+Dashboard web interactivo para visualizar en tiempo real el estado de pulsadores en falanges de dedos, utilizando datos de Adafruit IO.
 
 ![Monitor de Falanges](https://img.shields.io/badge/Status-Funcional-success)
 ![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Ready-brightgreen)
-
-## 🌐 Uso Web (GitHub Pages)
-
-### Acceso Directo
-
-1. Visita la página web: `https://TU_USUARIO.github.io/monitor-falanges`
-2. Ingresa tus credenciales de Adafruit IO
-3. ¡Listo! El dashboard cargará automáticamente
-
-### Credenciales
-
-Al abrir la aplicación web, verás un formulario de login donde debes ingresar:
-- **Usuario de Adafruit IO**: Tu nombre de usuario
-- **Clave API**: Tu Active Key de Adafruit IO
-
-Las credenciales se guardan localmente en tu navegador (localStorage) para futuras visitas.
 
 ## 📋 Descripción
 
@@ -35,49 +16,41 @@ Aplicación web que monitorea el estado de **12 pulsadores** distribuidos en **4
 
 ## ✨ Características
 
-- 🌐 **Acceso web directo** - Sin instalación necesaria
-- 🔐 **Login seguro** - Credenciales guardadas localmente
 - 🖐️ **4 dedos monitoreados**: Índice, Medio, Anular, Pequeño
-- 📊 **Visualización en tiempo real** de 12 pulsadores
-- 🎨 **Diseño moderno** con tema oscuro y glassmorphism
+- 📊 **Visualización en tiempo real** de 12 pulsadores (3 falanges × 4 dedos)
+- 🎨 **Diseño moderno** con tema oscuro y efectos glassmorphism
 - 📈 **Gráfico interactivo** con Chart.js
 - ⏱️ **Filtrado por rangos de tiempo**
 - 🔄 **Actualización manual** de datos
-- 📱 **Diseño responsive**
+- 📱 **Diseño responsive** para todos los dispositivos
 
-## 🚀 Despliegue en GitHub Pages
+## 🚀 Instalación
 
-### Opción 1: Desde GitHub Web
+### Requisitos Previos
 
-1. **Sube el proyecto a GitHub**
+- Navegador web moderno (Chrome, Firefox, Edge, Safari)
+- Cuenta en [Adafruit IO](https://io.adafruit.com/)
+- 4 feeds configurados: `indice`, `medio`, `anular`, `peque`
+
+### Configuración
+
+1. **Clona el repositorio**
    ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Monitor de Falanges Web"
-   git remote add origin https://github.com/TU_USUARIO/monitor-falanges.git
-   git branch -M main
-   git push -u origin main
+   git clone https://github.com/tu-usuario/monitor-falanges.git
+   cd monitor-falanges
    ```
 
-2. **Activa GitHub Pages**
-   - Ve a tu repositorio en GitHub
-   - Click en "Settings" → "Pages"
-   - En "Source", selecciona "main" branch
-   - Click en "Save"
-   - Espera unos minutos
+2. **Configura tus credenciales de Adafruit IO**
+   
+   Edita el archivo `app.js` y reemplaza con tus credenciales:
+   ```javascript
+   const ADAFRUIT_IO_USERNAME = "tu_usuario";
+   const ADAFRUIT_IO_KEY = "tu_clave_api";
+   ```
 
-3. **Accede a tu dashboard**
-   - URL: `https://TU_USUARIO.github.io/monitor-falanges`
-
-### Opción 2: Usando GitHub CLI
-
-```bash
-# Crear repositorio y subir
-gh repo create monitor-falanges --public --source=. --push
-
-# Activar GitHub Pages
-gh api repos/TU_USUARIO/monitor-falanges/pages -X POST -f source[branch]=main
-```
+3. **Abre la aplicación**
+   
+   Simplemente abre `index.html` en tu navegador web.
 
 ## 📊 Formato de Datos
 
@@ -93,7 +66,7 @@ Donde:
 - **Posición 2**: Tercera falange (F3)
 - **Valores**: `0` (pulsador no presionado) o `1` (pulsador presionado)
 
-### Feeds Requeridos
+### Ejemplo de Feeds
 
 | Feed | Dedo | Ejemplo |
 |------|------|---------|
@@ -106,37 +79,48 @@ Donde:
 
 ```
 monitor-falanges/
-├── index-web.html  # Página principal con login modal
-├── app-web.js      # Lógica con autenticación
-├── index.css       # Estilos compartidos
-├── README-WEB.md   # Esta documentación
+├── index.html      # Estructura HTML principal
+├── index.css       # Estilos y diseño
+├── app.js          # Lógica de la aplicación
+├── README.md       # Este archivo
 └── LICENSE         # Licencia CC BY-NC 4.0
 ```
 
-## 💻 Uso Local (Opcional)
+## 💻 Uso
 
-Si prefieres ejecutar localmente:
+1. **Abrir el dashboard**: Abre `index.html` en tu navegador
+2. **Esperar carga**: La aplicación carga automáticamente datos de los 4 feeds
+3. **Interpretar datos**:
+   - Tarjetas muestran el estado actual de cada falange
+   - Valores en **verde** = pulsador activo (1)
+   - Valores en **gris** = pulsador inactivo (0)
+4. **Filtrar tiempo**: Usa los botones para cambiar el rango temporal
+5. **Actualizar**: Click en "🔄 Actualizar" para obtener datos nuevos
 
-```bash
-# Clonar repositorio
-git clone https://github.com/TU_USUARIO/monitor-falanges.git
-cd monitor-falanges
+## 🎨 Personalización
 
-# Abrir con servidor local (recomendado)
-python -m http.server 8000
-# O usar Live Server en VS Code
+### Cambiar Colores
 
-# Abrir en navegador
-# http://localhost:8000/index-web.html
+Edita las variables CSS en `index.css`:
+```css
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --dark-bg: #0f0f23;
+  /* ... más variables ... */
+}
 ```
 
-## 🔒 Seguridad
+### Modificar Feeds
 
-- ✅ Las credenciales se almacenan **solo en tu navegador** (localStorage)
-- ✅ No se envían a ningún servidor externo
-- ✅ Comunicación directa con Adafruit IO API
-- ⚠️ No compartas tu pantalla mientras tus credenciales están visibles
-- ⚠️ Usa HTTPS siempre que sea posible
+Edita el objeto `FEEDS` en `app.js`:
+```javascript
+const FEEDS = {
+    indice: 'nombre_feed_1',
+    medio: 'nombre_feed_2',
+    anular: 'nombre_feed_3',
+    peque: 'nombre_feed_4'
+};
+```
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -146,7 +130,6 @@ python -m http.server 8000
 - **Chart.js 4.4.0** - Visualización de gráficos
 - **Adafruit IO REST API** - Fuente de datos
 - **Google Fonts (Inter)** - Tipografía
-- **localStorage API** - Almacenamiento de credenciales
 
 ## 📝 Licencia
 
@@ -166,7 +149,11 @@ Ver el archivo [LICENSE](LICENSE) para más detalles.
 
 Este código se proporciona "tal cual", sin garantías de ningún tipo, expresas o implícitas. El autor no se hace responsable de ningún daño, pérdida de datos, o cualquier otro problema que pueda surgir del uso de este software.
 
-**El usuario asume toda la responsabilidad** al utilizar este código y proporcionar sus credenciales de Adafruit IO.
+**El usuario asume toda la responsabilidad** al utilizar este código. Se recomienda:
+- Probar en un entorno de desarrollo antes de producción
+- Revisar y entender el código antes de usarlo
+- Mantener copias de seguridad de tus datos
+- No usar para aplicaciones críticas sin pruebas exhaustivas
 
 ## 👤 Autor
 
@@ -188,4 +175,4 @@ Para preguntas o problemas, por favor abre un issue en GitHub o contacta al auto
 
 ---
 
-**🌐 Accede al dashboard**: [https://TU_USUARIO.github.io/monitor-falanges](https://TU_USUARIO.github.io/monitor-falanges)
+**Nota**: Recuerda configurar tus credenciales de Adafruit IO antes de usar la aplicación.

@@ -1,6 +1,6 @@
-// Adafruit IO Configuration (will be set by user login)
-let ADAFRUIT_IO_USERNAME = "";
-let ADAFRUIT_IO_KEY = "";
+// Adafruit IO Configuration
+const ADAFRUIT_IO_USERNAME = "arebolledo";
+const ADAFRUIT_IO_KEY = "ddab223d3d734873bc455a0f13237339";
 
 // Feed names for each finger
 const FEEDS = {
@@ -11,7 +11,7 @@ const FEEDS = {
 };
 
 // API Base URL
-let API_BASE_URL = "";
+const API_BASE_URL = `https://io.adafruit.com/api/v2/${ADAFRUIT_IO_USERNAME}/feeds`;
 
 // Global variables
 let chart = null;
@@ -48,55 +48,9 @@ const FINGER_COLORS = {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
-    initializeLogin();
-});
-
-// Initialize login modal
-function initializeLogin() {
-    const loginForm = document.getElementById('loginForm');
-    const loginModal = document.getElementById('loginModal');
-
-    // Check if credentials are stored in localStorage
-    const storedUsername = localStorage.getItem('adafruit_username');
-    const storedKey = localStorage.getItem('adafruit_key');
-
-    if (storedUsername && storedKey) {
-        // Auto-login with stored credentials
-        ADAFRUIT_IO_USERNAME = storedUsername;
-        ADAFRUIT_IO_KEY = storedKey;
-        API_BASE_URL = `https://io.adafruit.com/api/v2/${ADAFRUIT_IO_USERNAME}/feeds`;
-        loginModal.classList.add('hidden');
-        initializeApp();
-    }
-
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const username = document.getElementById('username').value.trim();
-        const apiKey = document.getElementById('apiKey').value.trim();
-
-        if (username && apiKey) {
-            // Store credentials
-            ADAFRUIT_IO_USERNAME = username;
-            ADAFRUIT_IO_KEY = apiKey;
-            API_BASE_URL = `https://io.adafruit.com/api/v2/${ADAFRUIT_IO_USERNAME}/feeds`;
-
-            // Save to localStorage
-            localStorage.setItem('adafruit_username', username);
-            localStorage.setItem('adafruit_key', apiKey);
-
-            // Hide modal and start app
-            loginModal.classList.add('hidden');
-            initializeApp();
-        }
-    });
-}
-
-// Initialize app after login
-function initializeApp() {
     initializeEventListeners();
     fetchAllFeeds();
-}
+});
 
 // Event Listeners
 function initializeEventListeners() {
