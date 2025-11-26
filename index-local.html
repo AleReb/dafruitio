@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Falanges - Adafruit IO</title>
+    <meta name="description"
+        content="Visualización en tiempo real de pulsadores en falanges de dedos desde Adafruit IO">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🖐️ Monitor de Falanges</h1>
+            <p>Visualización en tiempo real de pulsadores en falanges de dedos</p>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <!-- Índice -->
+            <div class="stat-card finger-card" data-finger="indice">
+                <div class="finger-header">
+                    <div class="finger-icon">☝️</div>
+                    <div class="finger-name">Índice</div>
+                </div>
+                <div class="phalanx-grid">
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F1</span>
+                        <span class="phalanx-value" id="indice-p1">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F2</span>
+                        <span class="phalanx-value" id="indice-p2">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F3</span>
+                        <span class="phalanx-value" id="indice-p3">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medio -->
+            <div class="stat-card finger-card" data-finger="medio">
+                <div class="finger-header">
+                    <div class="finger-icon">🖕</div>
+                    <div class="finger-name">Medio</div>
+                </div>
+                <div class="phalanx-grid">
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F1</span>
+                        <span class="phalanx-value" id="medio-p1">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F2</span>
+                        <span class="phalanx-value" id="medio-p2">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F3</span>
+                        <span class="phalanx-value" id="medio-p3">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anular -->
+            <div class="stat-card finger-card" data-finger="anular">
+                <div class="finger-header">
+                    <div class="finger-icon">💍</div>
+                    <div class="finger-name">Anular</div>
+                </div>
+                <div class="phalanx-grid">
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F1</span>
+                        <span class="phalanx-value" id="anular-p1">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F2</span>
+                        <span class="phalanx-value" id="anular-p2">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F3</span>
+                        <span class="phalanx-value" id="anular-p3">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pequeño -->
+            <div class="stat-card finger-card" data-finger="peque">
+                <div class="finger-header">
+                    <div class="finger-icon">🤙</div>
+                    <div class="finger-name">Pequeño</div>
+                </div>
+                <div class="phalanx-grid">
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F1</span>
+                        <span class="phalanx-value" id="peque-p1">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F2</span>
+                        <span class="phalanx-value" id="peque-p2">-</span>
+                    </div>
+                    <div class="phalanx-item">
+                        <span class="phalanx-label">F3</span>
+                        <span class="phalanx-value" id="peque-p3">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+            <div class="chart-header">
+                <h2 class="chart-title">Histórico de Falanges</h2>
+                <div class="chart-controls">
+                    <button class="btn active" data-range="24h">24 Horas</button>
+                    <button class="btn" data-range="7d">7 Días</button>
+                    <button class="btn" data-range="30d">30 Días</button>
+                    <button class="btn" data-range="all">Todo</button>
+                    <button class="btn btn-refresh" id="refreshBtn">🔄 Actualizar</button>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error" style="display: none;"></div>
+
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+                <p>Cargando datos de 4 feeds...</p>
+            </div>
+
+            <canvas id="dataChart" style="display: none;"></canvas>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
